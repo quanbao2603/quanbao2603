@@ -23,8 +23,8 @@
 ### 📬 Contact
 - 📧 [nguyenquanbao2632005@gmail.com](mailto:nguyenquanbao2632005@gmail.com)  
 - 💼 [LinkedIn](https://www.linkedin.com/in/nguyenquanbao)  
-- 📘 [Facebook](https://www.facebook.com/jake.nguyen.3762)  
-- 📺 [YouTube](https://www.youtube.com/@who_is_wom)
+- 📘 [Facebook](https://www.facebook.com/quan.bao.2603/)  
+- 📺 [YouTube](https://www.youtube.com/@nguyen_quan_bao)
 
 ---
 
