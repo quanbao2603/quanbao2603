@@ -2,8 +2,6 @@
 
 <p align="center">
   <strong>☁️ Cloud Computing Engineer | 💻 Software Engineer</strong>
-  <br>
-  <em>"Talk is cheap, show me your code."</em>
 </p>
 
 ---
