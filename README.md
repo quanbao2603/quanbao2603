@@ -1,18 +1,61 @@
-<p align="center">
-  <img src="./profile-agents.gif" alt="Nguyễn Quân Bảo - Sub-agents Profile" width="100%" />
-</p>
+<h1 align="center">👋 Hi, I'm Nguyễn Quân Bảo</h1>
+
+
 
 <p align="center">
-  <a href="mailto:nguyenquanbao2632005@gmail.com">
-    <img src="https://img.shields.io/badge/Email-161B22?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email" />
-  </a>
-  <a href="https://www.linkedin.com/in/nguyenquanbao">
-    <img src="https://img.shields.io/badge/LinkedIn-161B22?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" />
-  </a>
-  <a href="https://www.facebook.com/quan.bao.2603/">
-    <img src="https://img.shields.io/badge/Facebook-161B22?style=for-the-badge&logo=facebook&logoColor=1877F2" alt="Facebook" />
-  </a>
-  <a href="https://www.youtube.com/@nguyen_quan_bao">
-    <img src="https://img.shields.io/badge/YouTube-161B22?style=for-the-badge&logo=youtube&logoColor=FF0000" alt="YouTube" />
-  </a>
+
+<strong>☁️ Cloud Computing Engineer | 💻 Software Engineer</strong>
+
+</p>
+
+
+
+---
+
+
+
+### ⚙️ Tech Stack
+
+<p align="center">
+
+<img src="https://skillicons.dev/icons?i=aws,docker,linux,git,python,java,cpp,cs&theme=dark" alt="Tech Stack" />
+
+</p>
+
+
+
+---
+
+
+
+### 📊 GitHub Stats
+
+<p align="center">
+
+<img src="https://streak-stats.demolab.com/?user=quanbao2603&theme=tokyonight&hide_border=true&v=2" height="195" alt="GitHub Streak" />
+
+</p>
+
+
+
+---
+
+
+
+### 📬 Contact
+
+📧 [nguyenquanbao2632005@gmail.com](mailto:nguyenquanbao2632005@gmail.com)
+💼 [LinkedIn](https://www.linkedin.com/in/nguyenquanbao)
+📘 [Facebook](https://www.facebook.com/quan.bao.2603/)
+📺 [YouTube](https://www.youtube.com/@nguyen_quan_bao)
+
+
+---
+
+
+
+<p align="center">
+
+<img src="https://komarev.com/ghpvc/?username=quanbao2603&style=flat-square&color=00FFC3" alt="profile-views" />
+
 </p>
