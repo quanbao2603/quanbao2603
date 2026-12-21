@@ -154,12 +154,30 @@ async function loadAvatar(cfg) {
         const { data, info } = await sharp(path.join(__dirname, 'avatar.jpg'))
             .resize(40, 40, { fit: 'cover', position: sharp.strategy.attention })
             .removeAlpha().raw().toBuffer({ resolveWithObject: true });
-        const ch = info.channels, levels = new Uint8Array(1600);
-        for (let i = 0; i < 1600; i++) {
+        const ch = info.channels, n = 40;
+        const lum = new Float32Array(n * n);
+        for (let i = 0; i < n * n; i++) {
             const r = data[i * ch], g = data[i * ch + 1], b = data[i * ch + 2];
-            const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-            const sat = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
-            levels[i] = (lum > 0.84 && sat < 0.2) ? 0 : 1 + Math.min(5, Math.floor((1 - lum) * 6));
+            lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        }
+        // Background estimate = median luminance of the border ring (photo edges).
+        const border = [];
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+            if (r < 2 || r > n - 3 || c < 2 || c > n - 3) border.push(lum[r * n + c]);
+        border.sort((a, b) => a - b);
+        const bg = border[border.length >> 1];
+        // Distance from background; auto-contrast via 90th percentile of distances.
+        const mag = new Float32Array(n * n), vals = [];
+        for (let i = 0; i < n * n; i++) {
+            mag[i] = Math.abs(lum[i] - bg);
+            if (mag[i] > 0.07) vals.push(mag[i]);
+        }
+        vals.sort((a, b) => a - b);
+        const scale = Math.max(0.18, vals.length ? vals[Math.floor(vals.length * 0.9)] : 0.4);
+        const levels = new Uint8Array(n * n);
+        for (let i = 0; i < n * n; i++) {
+            if (mag[i] <= 0.07) { levels[i] = 0; continue; } // background -> empty square
+            levels[i] = 1 + Math.min(5, Math.floor(Math.min(1, mag[i] / scale) * 6));
         }
         return levels;
     } catch {
