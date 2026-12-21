@@ -84,15 +84,26 @@ const nameGrid = name => {
 };
 
 /* ---------------- icons (simple-icons + custom fallbacks) ---------------- */
+// simple-icons exports are si + capitalized slug (siDocker, siGnubash, siTypescript...).
+// Lowercase lookup map so casing can never break the lookup again.
+const ICONS = new Map(Object.entries(SI).map(([k, v]) => [k.toLowerCase(), v]));
+
+// AWS brand mark: lowercase "aws" + the smile arrow (AWS was removed from simple-icons).
+const awsMark = p =>
+    `<text x="12" y="12.5" font-size="10" font-weight="700" text-anchor="middle" fill="${p.text}">aws</text>` +
+    `<path d="M4.5 15.6c4.6 3.1 10.9 3.1 15.4-.1" fill="none" stroke="${p.text}" stroke-width="1.7" stroke-linecap="round"/>` +
+    `<path d="M20.9 14.1l-3.4.6 2 2.8z" fill="${p.text}"/>`;
+
 const CUSTOM = {
-    cloud: p => `<circle cx="8" cy="14" r="4.5" fill="${p.text}"/><circle cx="13.5" cy="10.5" r="5.5" fill="${p.text}"/><circle cx="17.5" cy="14.5" r="3.8" fill="${p.text}"/><rect x="8" y="13.5" width="9.5" height="4.8" rx="2" fill="${p.text}"/>`,
+    cloud: awsMark, // config calls it "cloud"; it draws the AWS mark
+    aws: awsMark,
     linkedin: p => `<rect x="2" y="2" width="20" height="20" rx="4" fill="${p.text}"/><text x="12" y="17" font-size="11" font-weight="700" text-anchor="middle" fill="${p.card}">in</text>`,
     csharp: p => `<text x="12" y="17.5" font-size="12" font-weight="700" text-anchor="middle" fill="${p.text}">C#</text>`
 };
 const iconSvg = (item, p) => {
     if (item.icon && CUSTOM[item.icon]) return CUSTOM[item.icon](p);
     for (const slug of item.slugs ?? []) {
-        const ic = SI['si' + slug.replace(/[^a-z0-9]/gi, '')];
+        const ic = ICONS.get('si' + slug.toLowerCase());
         if (ic) return `<path d="${ic.path}" fill="${p.text}"/>`;
     }
     return `<rect x="1" y="1" width="22" height="22" rx="5" fill="none" stroke="${p.text}" stroke-width="1.6"/><text x="12" y="16.5" font-size="9" font-weight="700" text-anchor="middle" fill="${p.text}">&gt;_</text>`;
