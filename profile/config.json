@@ -1,0 +1,196 @@
+{
+    "username": "quanbao2603",
+    "name": "QUAN BAO",
+    "role": "Cloud Computing Engineer · Software Engineer",
+    "location": "Ho Chi Minh City, Viet Nam",
+    "theme": "red",
+    "about": [
+        {
+            "msg": "build: prompt2aws - AI-powered AWS architecture diagrams",
+            "date": "today"
+        },
+        {
+            "msg": "learn: Rust, MCP and Terraform for cloud tooling",
+            "date": "this week"
+        },
+        {
+            "msg": "ship: IT-Job-Data-Lakehouse with an AI assistant",
+            "date": "last month"
+        },
+        {
+            "msg": "init: joined GitHub",
+            "date": "2024"
+        }
+    ],
+    "stack": [
+        {
+            "name": "AWS",
+            "icon": "cloud"
+        },
+        {
+            "name": "Docker",
+            "slugs": [
+                "docker"
+            ]
+        },
+        {
+            "name": "Linux",
+            "slugs": [
+                "linux"
+            ]
+        },
+        {
+            "name": "Git",
+            "slugs": [
+                "git"
+            ]
+        },
+        {
+            "name": "Python",
+            "slugs": [
+                "python"
+            ]
+        },
+        {
+            "name": "Rust",
+            "slugs": [
+                "rust"
+            ]
+        },
+        {
+            "name": "TypeScript",
+            "slugs": [
+                "typescript"
+            ]
+        },
+        {
+            "name": "Java",
+            "slugs": [
+                "openjdk"
+            ]
+        },
+        {
+            "name": "C++",
+            "slugs": [
+                "cplusplus"
+            ]
+        },
+        {
+            "name": "C#",
+            "icon": "csharp"
+        },
+        {
+            "name": "PostgreSQL",
+            "slugs": [
+                "postgresql"
+            ]
+        },
+        {
+            "name": "Terraform",
+            "slugs": [
+                "terraform"
+            ]
+        },
+        {
+            "name": "Ansible",
+            "slugs": [
+                "ansible"
+            ]
+        },
+        {
+            "name": "HAProxy",
+            "slugs": [
+                "haproxy"
+            ]
+        },
+        {
+            "name": "React",
+            "slugs": [
+                "react"
+            ]
+        },
+        {
+            "name": "Bash",
+            "slugs": [
+                "gnubash"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "prompt2aws",
+            "url": "https://github.com/quanbao2603/prompt2aws",
+            "desc": "Local-first AI tool that turns prompts into validated AWS architecture diagrams. Exports SVG/PNG/Terraform.",
+            "language": "Rust",
+            "langColor": "#DEA584",
+            "tags": [
+                "AWS",
+                "Rust",
+                "MCP"
+            ]
+        },
+        {
+            "name": "IT-Job-Data-Lakehouse",
+            "url": "https://github.com/quanbao2603/IT-Job-Data-Lakehouse",
+            "desc": "Data Lakehouse that aggregates and analyzes the IT job market, with a built-in AI assistant.",
+            "language": "Python",
+            "langColor": "#3572A5",
+            "tags": [
+                "Data",
+                "Lakehouse",
+                "AI"
+            ]
+        },
+        {
+            "name": "ha-lb-security-lab",
+            "url": "https://github.com/quanbao2603/ha-lb-security-lab",
+            "desc": "Three-zone HA lab: HAProxy + Keepalived, nftables, PostgreSQL auto-failover, mTLS - all as Ansible code.",
+            "language": "Python",
+            "langColor": "#3572A5",
+            "tags": [
+                "HA",
+                "Security",
+                "Ansible"
+            ]
+        },
+        {
+            "name": "more on GitHub",
+            "url": "https://github.com/quanbao2603?tab=repositories",
+            "desc": "All repositories, labs and experiments live here.",
+            "language": null,
+            "langColor": null,
+            "tags": [
+                "repos",
+                "labs"
+            ]
+        }
+    ],
+    "links": [
+        {
+            "label": "Email",
+            "url": "mailto:nguyenquanbao2632005@gmail.com",
+            "slugs": [
+                "gmail"
+            ]
+        },
+        {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/nguyenquanbao",
+            "icon": "linkedin"
+        },
+        {
+            "label": "Facebook",
+            "url": "https://www.facebook.com/quan.bao.2603/",
+            "slugs": [
+                "facebook"
+            ]
+        },
+        {
+            "label": "YouTube",
+            "url": "https://www.youtube.com/@nguyen_quan_bao",
+            "slugs": [
+                "youtube"
+            ]
+        }
+    ]
+}
