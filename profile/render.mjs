@@ -154,31 +154,35 @@ async function loadAvatar(cfg) {
         const { data, info } = await sharp(path.join(__dirname, 'avatar.jpg'))
             .resize(40, 40, { fit: 'cover', position: sharp.strategy.attention })
             .removeAlpha().raw().toBuffer({ resolveWithObject: true });
-        const ch = info.channels, n = 40;
-        const lum = new Float32Array(n * n);
-        for (let i = 0; i < n * n; i++) {
+        const ch = info.channels, n = 40, N = n * n;
+        const lum = new Float32Array(N), chr = new Float32Array(N * 3);
+        for (let i = 0; i < N; i++) {
             const r = data[i * ch], g = data[i * ch + 1], b = data[i * ch + 2];
             lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+            const s = r + g + b || 1;
+            chr[i * 3] = r / s; chr[i * 3 + 1] = g / s; chr[i * 3 + 2] = b / s;
         }
-        // Background estimate = median luminance of the border ring (photo edges).
-        const border = [];
+        // Background = median chromaticity + luminance of the border ring.
+        const ring = [];
         for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
-            if (r < 2 || r > n - 3 || c < 2 || c > n - 3) border.push(lum[r * n + c]);
-        border.sort((a, b) => a - b);
-        const bg = border[border.length >> 1];
-        // Distance from background; auto-contrast via 90th percentile of distances.
-        const mag = new Float32Array(n * n), vals = [];
-        for (let i = 0; i < n * n; i++) {
-            mag[i] = Math.abs(lum[i] - bg);
-            if (mag[i] > 0.07) vals.push(mag[i]);
+            if (r < 2 || r > n - 3 || c < 2 || c > n - 3) ring.push(r * n + c);
+        const med = arr => { const a = [...arr].sort((x, y) => x - y); return a[a.length >> 1]; };
+        const bgC = [0, 1, 2].map(k => med(ring.map(i => chr[i * 3 + k])));
+        const bgL = med(ring.map(i => lum[i]));
+        // Foreground = hue differs from background OR brightness very different.
+        const mask = new Uint8Array(N), fg = [];
+        for (let i = 0; i < N; i++) {
+            const d = Math.hypot(chr[i * 3] - bgC[0], chr[i * 3 + 1] - bgC[1], chr[i * 3 + 2] - bgC[2]);
+            if (d > 0.10 || Math.abs(lum[i] - bgL) > 0.25) { mask[i] = 1; fg.push(lum[i]); }
         }
-        vals.sort((a, b) => a - b);
-        const scale = Math.max(0.18, vals.length ? vals[Math.floor(vals.length * 0.9)] : 0.4);
-        const levels = new Uint8Array(n * n);
-        for (let i = 0; i < n * n; i++) {
-            if (mag[i] <= 0.07) { levels[i] = 0; continue; } // background -> empty square
-            levels[i] = 1 + Math.min(5, Math.floor(Math.min(1, mag[i] / scale) * 6));
-        }
+        if (!fg.length) return new Uint8Array(N);
+        fg.sort((a, b) => a - b);
+        const lo = fg[Math.floor(fg.length * 0.05)];
+        const hi = fg[Math.floor(fg.length * 0.95)] || 1;
+        const span = Math.max(0.15, hi - lo);
+        const levels = new Uint8Array(N);
+        for (let i = 0; i < N; i++)
+            levels[i] = mask[i] ? 3 + Math.round(3 * Math.min(1, Math.max(0, (lum[i] - lo) / span))) : 0;
         return levels;
     } catch {
         console.warn('profile/avatar.jpg not found - using initials fallback. Add a bright, plain-background face photo.');
